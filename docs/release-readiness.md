@@ -1,4 +1,6 @@
-# Release readiness review
+# Historical release readiness review
+
+This review covers the original local build. See the [README](../README.md#install) for current installation instructions.
 
 ## Outcome
 

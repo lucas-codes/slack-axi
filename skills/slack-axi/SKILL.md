@@ -1,13 +1,13 @@
 ---
 name: slack-axi
-description: "Read Slack identity, channels, messages, threads, search results and user profiles through the owned local slack-axi CLI."
+description: "Read Slack identity, channels, messages, threads, search results and user profiles through the @lucaslim/slack-axi CLI."
 user-invocable: false
 author: Lucas Lim
 ---
 
 # slack-axi
 
-Use the installed `slack-axi` command on PATH, not the unrelated third-party
+Use the `slack-axi` command from `@lucaslim/slack-axi`, not the unscoped
 registry package. Read current `--help` for grammar. No arguments is a live
 read-only status check.
 

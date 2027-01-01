@@ -1,13 +1,22 @@
 # slack-axi
 
-Owned, local-only, read-only Slack Web API CLI. TypeScript ESM, native Node fetch,
-compact TOON by default, `--json` for the same bounded normalized data. This is **not**
-the third-party npm package named `slack-axi`: do not install that registry name.
+Read-only Slack Web API CLI. Output defaults to compact TOON. Use `--json` for
+the same bounded, normalized data.
+
+## Install
+
+Use Node **>=22.18.0** and the scoped package. The unscoped `slack-axi` package
+belongs to a different project.
+
+```sh
+npm install -g @lucaslim/slack-axi
+slack-axi --version
+slack-axi --help
+```
 
 ## Build and validate
 
-Node **>=22.18.0** is required for the CLI and native TypeScript tests; Volta pins
-**24.21.0**. Supported build prerequisite: **Bun 1.4.0**. From this pinned checkout:
+Volta and CI use Node **26.15.1**. Building from source also requires Bun.
 
 ```sh
 npm ci --ignore-scripts
@@ -17,30 +26,11 @@ npm run build
 ./bin/slack-axi --help
 ```
 
-The runtime encoder is the official `@toon-format/toon`, pinned exactly at **4.1.1**
-(target specification: **TOON 4.1**). Bun bundles it into `dist/index.js`; the built
-launcher needs no `node_modules` at runtime. Frozen dev dependencies: TypeScript
-5.9.3 and Node types 24.13.5. There is no lint command.
+Bun bundles `@toon-format/toon` into `dist/index.js`. Installed users do not need Bun.
+
 No install/prepare hooks, auto-update, OAuth server, credential store or subprocess
 self-wrapping. Build/install/test artifacts are development-only; runtime does not
 read or write caches, temporary files, config, or credentials on disk.
-
-## Install the owned launcher
-
-After building, keep `bin/` and `dist/` together in the owned checkout. To put the
-launcher on PATH without installing the unrelated npm package:
-
-```sh
-mkdir -p "$HOME/.local/bin"
-ln -s "/path/to/slack-axi/bin/slack-axi" "$HOME/.local/bin/slack-axi"
-export PATH="$HOME/.local/bin:$PATH"
-slack-axi --help
-```
-
-Replace `/path/to/slack-axi` with your checkout path. If the destination already
-exists, inspect it before replacing it; do not overwrite a different tool. Node
-**>=22.18.0** must remain on PATH. Bun and development dependencies are only needed
-for rebuilding/testing, not invocation.
 
 ## User token
 

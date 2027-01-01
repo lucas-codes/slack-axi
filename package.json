@@ -1,8 +1,7 @@
 {
-  "name": "slack-axi",
+  "name": "@lucaslim/slack-axi",
   "version": "0.1.0",
-  "description": "Owned local read-only Slack CLI",
-  "private": true,
+  "description": "Read-only Slack Web API CLI with TOON and JSON output",
   "type": "module",
   "bin": {
     "slack-axi": "bin/slack-axi"
@@ -14,16 +13,17 @@
     "README.md"
   ],
   "engines": {
-    "node": "26.15.1"
+    "node": ">=22.18.0"
   },
   "volta": {
-    "node": "24.24.0"
+    "node": "26.15.1"
   },
   "scripts": {
     "build": "bun build src/index.ts --target=node --outdir=dist && chmod +x bin/slack-axi",
     "typecheck": "tsc --noEmit",
     "test": "node --test \"src/__tests__/*.test.ts\"",
-    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+    "prepublishOnly": "npm run typecheck && npm test",
+    "prepack": "npm run build"
   },
   "dependencies": {
     "@toon-format/toon": "4.4.0"
@@ -32,5 +32,16 @@
     "@types/node": "24.19.5",
     "typescript": "5.9.3"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lucas-codes/slack-axi.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lucas-codes/slack-axi/issues"
+  },
+  "homepage": "https://github.com/lucas-codes/slack-axi#readme",
+  "publishConfig": {
+    "access": "public"
+  }
 }

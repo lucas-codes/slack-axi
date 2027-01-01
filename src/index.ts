@@ -1,3 +1,4 @@
+import pkg from '../package.json' with { type: 'json' };
 import { parse, wantsJson } from './args.ts';
 import { Failure } from './errors.ts';
 import { HELP } from './help.ts';
@@ -13,7 +14,7 @@ export async function run(argv: string[], env: { SLACK_AXI_TOKEN?: string } = pr
     const args = parse(argv);
     json = args.json;
     if (args.help) return {stdout:cleaner.redact(HELP),exitCode:0};
-    if (args.version) return {stdout:'slack-axi 0.1.0\n',exitCode:0};
+    if (args.version) return {stdout:`slack-axi ${pkg.version}\n`,exitCode:0};
     const data = await execute(args,credential(captured),cleaner);
     return {stdout:serialize(data,json,cleaner),exitCode:0};
   } catch (error) {
