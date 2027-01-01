@@ -1,6 +1,6 @@
 {
   "name": "@lucaslim/slack-axi",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Read-only Slack Web API CLI with TOON and JSON output",
   "type": "module",
   "bin": {
